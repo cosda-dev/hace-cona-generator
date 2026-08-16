@@ -1,0 +1,38 @@
+[package]
+name = "hace-cona-generator"
+version = "0.1.0"
+edition = "2021"
+description = "CONA Factory — FEM/APE/Hyda/Reda scaffolding generator (Hard Shell loader, Hard Core rule)"
+license = "Apache-2.0"
+
+[lib]
+name = "hace_cona_generator"
+path = "src/lib.rs"
+
+[features]
+default = ["std"]
+std = []
+alloc-only = []
+
+[dependencies]
+# Canonical linkage — re-use existing crates per rule_5 (no copy-paste).
+hace-cona-base = { path = "../base" }
+hace-cona-cli  = { path = "../cli" }
+hace-cona-io   = { path = "../io" }
+hace-cona-pcb  = { path = "../pcb" }
+
+# Generic Rust dependencies (kept minimal at skeleton phase)
+serde      = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror  = "1"
+tracing    = "0.1"
+
+[profile.dev]
+opt-level = 0
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
